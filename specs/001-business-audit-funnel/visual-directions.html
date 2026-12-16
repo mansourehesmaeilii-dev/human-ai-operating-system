@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human × AI | Visual directions</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --navy: #11253a;
+      --white: #ffffff;
+      --mist: #eef3f5;
+      --slate: #42566a;
+      --gold: #ebc170;
+      --green: #285e51;
+      --ink: var(--navy);
+      --surface: var(--white);
+      --surface-quiet: var(--mist);
+      --action: var(--gold);
+      --line: #c3d0d7;
+      --sans: Poppins, Arial, sans-serif;
+      --edge: clamp(1rem, 5vw, 4.5rem);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--surface-quiet);
+      font: 400 1rem/1.6 var(--sans);
+    }
+    h1, h2, h3, p, figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .wrap { width: min(100% - 2 * var(--edge), 76rem); margin-inline: auto; }
+    .masthead { background: var(--navy); color: var(--white); }
+    .masthead-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      min-height: 4.5rem;
+      font-size: .875rem;
+    }
+    .masthead strong { font-weight: 600; }
+    .intro { padding-block: clamp(3rem, 8vw, 7rem) clamp(2rem, 5vw, 4rem); }
+    .intro h1 { font: 600 clamp(2.4rem, 6vw, 5rem)/1.06 var(--sans); letter-spacing: -.045em; }
+    .intro p { max-width: 40rem; margin-top: 1.25rem; color: var(--slate); }
+    .study { margin-bottom: clamp(3rem, 7vw, 6rem); }
+    .study-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .25rem 1.5rem;
+      padding: .85rem 0 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .study-head h2 { font: 600 clamp(1.4rem, 2.7vw, 2rem)/1.2 var(--sans); letter-spacing: -.025em; }
+    .study-head p { color: var(--slate); font-size: .875rem; }
+    .study-head strong { color: var(--green); font-weight: 600; }
+    .sample { background: var(--surface); border: 1px solid var(--line); }
+    .hero-copy { min-width: 0; }
+    .hero-copy h3 {
+      max-width: 23ch;
+      font: 600 clamp(2rem, 4.6vw, 4.2rem)/1.09 var(--sans);
+      letter-spacing: -.045em;
+    }
+    .hero-copy p { max-width: 47ch; margin-top: 1.15rem; }
+    .button-sample {
+      display: inline-block;
+      margin-top: 1.5rem;
+      border-radius: .25rem;
+      padding: .75rem 1.1rem;
+      background: var(--action);
+      color: var(--ink);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .blueprint .hero-copy { padding: clamp(1.25rem, 5vw, 4rem); }
+    .blueprint h3 { max-width: 24ch; text-wrap: balance; }
+    .framework {
+      display: grid;
+      align-content: center;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      background: var(--navy);
+      color: var(--white);
+    }
+    .framework figcaption { margin-bottom: 1.35rem; font-size: .875rem; }
+    .framework ol {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .framework li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .8rem;
+      min-height: 3.5rem;
+      font: 500 clamp(.9rem, 1.6vw, 1.2rem)/1.3 var(--sans);
+    }
+    .framework li::before {
+      z-index: 1;
+      flex: none;
+      width: .7rem;
+      height: .7rem;
+      border: 1px solid var(--gold);
+      background: var(--navy);
+      border-radius: 50%;
+      content: "";
+    }
+    .framework li:not(:last-child)::after {
+      position: absolute;
+      top: .34rem;
+      left: .34rem;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+    .framework li:last-child::before { background: var(--gold); }
+    .roles { display: grid; grid-template-columns: 5fr 6fr; }
+    .roles .hero-copy { align-self: center; padding: clamp(1.25rem, 4vw, 3rem); }
+    .roles-map {
+      align-self: stretch;
+      display: grid;
+      align-content: center;
+      width: 100%;
+      min-width: 0;
+      padding: clamp(1.15rem, 4vw, 3rem);
+      background: var(--surface-quiet);
+    }
+    .roles-map table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    .roles-map th, .roles-map td { text-align: left; padding: .9rem .6rem; vertical-align: top; }
+    .roles-map th { width: 50%; color: var(--green); font-weight: 600; }
+    .roles-map td { border-top: 1px solid var(--line); }
+    .brief-heading { padding: clamp(1.25rem, 4vw, 3.5rem); background: var(--navy); color: var(--white); }
+    .brief-heading h3 { max-width: 24ch; }
+    .brief-body {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      padding: clamp(1.25rem, 4vw, 3.5rem);
+    }
+    .brief-body > p { max-width: 43ch; align-self: center; }
+    .offer { border-left: 3px solid var(--gold); padding-left: 1.2rem; }
+    .offer dt { font-weight: 600; }
+    .offer dd { margin: .4rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+    .price { font: 600 2.35rem/1.15 var(--sans); letter-spacing: -.04em; }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: .65rem;
+      margin-bottom: clamp(3rem, 7vw, 6rem);
+    }
+    .palette h2 { grid-column: 1 / -1; font: 600 1.6rem/1.2 var(--sans); margin-bottom: .5rem; }
+    .swatch { padding: .75rem; font-size: .8125rem; border: 1px solid var(--line); }
+    .swatch span { display: block; padding-top: 1.5rem; }
+    .navy { background: var(--navy); color: var(--white); }
+    .white { background: var(--white); }
+    .mist { background: var(--mist); }
+    .slate { background: var(--slate); color: var(--white); }
+    .gold { background: var(--gold); }
+    .green { background: var(--green); color: var(--white); }
+    @media (max-width: 45rem) {
+      .roles, .brief-body, .framework ol { grid-template-columns: 1fr; }
+      .framework { padding-block: 1.8rem; }
+      .framework li { flex-direction: row; align-items: center; min-height: 2.5rem; }
+      .framework li:not(:last-child)::after { top: 50%; width: 1px; height: 100%; }
+      .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <strong>Human × AI Operating System</strong>
+      <a href="visual-design.md">Design notes</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Three visual directions</h1>
+      <p>Compare a process-led homepage, a visual explanation of human and AI roles, and an offer-led layout for the Business Audit.</p>
+    </header>
+    <section class="study" aria-labelledby="blueprint-title">
+      <header class="study-head">
+        <h2 id="blueprint-title">Systems Blueprint</h2>
+        <p><strong>Recommended</strong> for the homepage</p>
+      </header>
+      <div class="sample blueprint">
+        <div class="hero-copy">
+          <h3>AI doesn’t replace your people. Poorly designed business systems do.</h3>
+          <p>We design human-centered operating systems that help SMEs make better decisions and work intelligently with AI.</p>
+          <span class="button-sample">Book Your Business Audit</span>
+        </div>
+        <figure class="framework">
+          <figcaption>Human × AI framework</figcaption>
+          <ol role="list">
+            <li>Human</li>
+            <li>Decision</li>
+            <li>Organization</li>
+            <li>AI</li>
+            <li>Outcome</li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+    <section class="study" aria-labelledby="roles-title">
+      <header class="study-head">
+        <h2 id="roles-title">Human / AI Roles</h2>
+        <p>Illustrates who decides and where AI helps</p>
+      </header>
+      <div class="sample roles">
+        <div class="hero-copy">
+          <h3>AI doesn’t replace your people. Poorly designed business systems do.</h3>
+          <p>See how human judgment and AI support can work together inside the same organization.</p>
+          <span class="button-sample">Book Your Business Audit</span>
+        </div>
+        <div class="roles-map">
+          <table aria-label="Examples of human responsibility and AI support">
+            <thead><tr><th scope="col">People own</th><th scope="col">AI supports</th></tr></thead>
+            <tbody>
+              <tr><td>Set priorities</td><td>Gather relevant context</td></tr>
+              <tr><td>Decide what to do</td><td>Compare available options</td></tr>
+              <tr><td>Take responsibility for the outcome</td><td>Summarize what changed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="study" aria-labelledby="brief-title">
+      <header class="study-head">
+        <h2 id="brief-title">Decision Brief</h2>
+        <p>Direct layout for visitors evaluating the offer</p>
+      </header>
+      <div class="sample">
+        <div class="hero-copy brief-heading">
+          <h3>AI doesn’t replace your people. Poorly designed business systems do.</h3>
+        </div>
+        <div class="brief-body">
+          <p>Understand where performance is being lost across decisions, leadership, accountability, processes and technology.</p>
+          <div class="offer">
+            <dl>
+              <dt>Business Audit</dt>
+              <dd><span class="price">€500</span><span>2 hours</span></dd>
+            </dl>
+            <span class="button-sample">Book Your Business Audit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="palette" aria-labelledby="palette-title">
+      <h2 id="palette-title">Proposed palette</h2>
+      <div class="swatch navy">Navy <span>#11253A</span></div>
+      <div class="swatch white">White <span>#FFFFFF</span></div>
+      <div class="swatch mist">Mist <span>#EEF3F5</span></div>
+      <div class="swatch slate">Slate <span>#42566A</span></div>
+      <div class="swatch gold">Gold <span>#EBC170</span></div>
+      <div class="swatch green">Green <span>#285E51</span></div>
+    </section>
+  </main>
+</body>
+</html>
